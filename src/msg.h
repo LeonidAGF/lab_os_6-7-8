@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include <string.h>
 
 enum MessageType {
     MSG_TYPE_REQUEST = 1,
@@ -26,7 +27,6 @@ typedef struct {
     int command;
     int status;
     int value;
-
     std::string name;
 } Message;
 
@@ -38,17 +38,12 @@ typedef struct {
     int value;
 } MessageHeader;
 
-void msg_init(
-    Message *msg,
-    int request_id,
-    int type,
-    int command
-);
+void msg_init(Message *msg, int request_id, int type, int command);
 
 int msg_send_dealer(void *socket, const Message *msg);
 
 int msg_recv_dealer(void *socket, Message *msg);
 
-int msg_send_router(void *socket,const std::string &identity,const Message *msg);
+int msg_send_router(void *socket, const std::string &identity, const Message *msg);
 
-int msg_recv_router(void *socket,std::string &identity,Message *msg);
+int msg_recv_router(void *socket, std::string &identity, Message *msg);
