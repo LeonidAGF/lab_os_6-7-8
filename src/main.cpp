@@ -1,9 +1,6 @@
-
 #include "controller.h"
 #include "node.h"
-
 #include <zmq.h>
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

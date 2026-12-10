@@ -12,7 +12,8 @@ WorkerNode *worker_list_find(WorkerList *list, int id) {
     WorkerNode *current = list->manager.next;
 
     while (current != NULL) {
-        if (current->id == id) return current;
+        if (current->id == id)
+            return current;
         current = current->next;
     }
 
@@ -20,10 +21,12 @@ WorkerNode *worker_list_find(WorkerList *list, int id) {
 }
 
 int worker_list_add(WorkerList *list, int id, pid_t pid) {
-    if (worker_list_find(list, id) != NULL) return -1;
+    if (worker_list_find(list, id) != NULL)
+        return -1;
 
     WorkerNode *node = (WorkerNode *)malloc(sizeof(WorkerNode));
-    if (node == NULL) return -1;
+    if (node == NULL)
+        return -1;
 
     node->id = id;
     node->pid = pid;
@@ -32,7 +35,8 @@ int worker_list_add(WorkerList *list, int id, pid_t pid) {
 
     WorkerNode *current = &list->manager;
 
-    while (current->next != NULL) current = current->next;
+    while (current->next != NULL)
+        current = current->next;
 
     current->next = node;
 
@@ -46,7 +50,8 @@ int worker_list_remove(WorkerList *list, int id) {
         previous = previous->next;
     }
 
-    if (previous->next == NULL) return -1;
+    if (previous->next == NULL)
+        return -1;
 
     WorkerNode *node = previous->next;
     previous->next = node->next;

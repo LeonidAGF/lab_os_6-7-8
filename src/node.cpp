@@ -33,11 +33,13 @@ int node_run(Node *node) {
     Message ready;
     msg_init(&ready, 0, MSG_TYPE_RESPONSE, MSG_CMD_READY);
 
-    if (msg_send_dealer(node->socket, &ready) != 0) return NODE_ERROR;
+    if (msg_send_dealer(node->socket, &ready) != 0)
+        return NODE_ERROR;
 
     while (node->running) {
         Message request;
-        if (msg_recv_dealer(node->socket, &request) != 0) return NODE_ERROR;
+        if (msg_recv_dealer(node->socket, &request) != 0)
+            return NODE_ERROR;
 
         Message response;
         msg_init(&response, request.request_id, MSG_TYPE_RESPONSE, request.command);
