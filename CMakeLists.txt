@@ -9,6 +9,8 @@ add_library(lib
         src/controller.cpp
         src/msg.cpp
         src/node.cpp
+        src/worker_list.cpp
+        src/worker_list.h
 )
 
 target_include_directories(lib PUBLIC
